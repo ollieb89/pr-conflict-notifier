@@ -1,0 +1,19 @@
+name: 'PR Conflict Notifier'
+description: 'Checks for merge conflicts in open PRs and notifies via comment or label.'
+author: 'ollieb89'
+inputs:
+  github_token:
+    description: 'GitHub token'
+    required: true
+    default: ${{ github.token }}
+  label_name:
+    description: 'Label to add when conflict is detected'
+    required: false
+    default: 'conflict'
+  comment_body:
+    description: 'Comment to post when conflict is detected'
+    required: false
+    default: 'This PR has merge conflicts. Please resolve them to continue.'
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
